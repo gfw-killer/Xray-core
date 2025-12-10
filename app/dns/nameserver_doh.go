@@ -186,7 +186,7 @@ func (s *DoHNameServer) sendQuery(ctx context.Context, noResponseErrCh chan<- er
 			}
 			resp, err := s.dohHTTPSContext(dnsCtx, b.Bytes())
 			if err != nil {
-				errors.LogErrorInner(ctx, err, "failed to retrieve response for ", fqdn)
+				errors.LogWarningInner(ctx, err, "failed to retrieve response for ", fqdn)
 				if noResponseErrCh != nil {
 					noResponseErrCh <- err
 				}
